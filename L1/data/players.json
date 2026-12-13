@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated": "2026-12-12T19:30:34",
+  "updated": "2026-12-13T18:53:04",
   "clubs": [
     {
       "id": "psg",
@@ -265,7 +265,7 @@
           "squad": "B"
         },
         {
-          "name": "Gaël N'Lundulu",
+          "name": "Gaël Nlundulu",
           "pos": "AiG",
           "posGroup": "ATT",
           "squad": "B"
@@ -278,6 +278,12 @@
         },
         {
           "name": "Igor Jevremovic",
+          "pos": "AC",
+          "posGroup": "ATT",
+          "squad": "B"
+        },
+        {
+          "name": "Balla Cissokho",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "B"
@@ -409,13 +415,13 @@
           "squad": "U19"
         },
         {
-          "name": "Noha Tiehi",
-          "pos": "AC",
+          "name": "Mamadou Meïté",
+          "pos": "AiD",
           "posGroup": "ATT",
           "squad": "U19"
         },
         {
-          "name": "Mamadou Meïté",
+          "name": "Noha Tiehi",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "U19"
@@ -482,6 +488,18 @@
         },
         {
           "name": "Claude-Eriel Tsamoukounou",
+          "pos": "MC",
+          "posGroup": "MID",
+          "squad": "U17"
+        },
+        {
+          "name": "Kévin Pegourie",
+          "pos": "MC",
+          "posGroup": "MID",
+          "squad": "U17"
+        },
+        {
+          "name": "Zayd Belarbi",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "U17"
@@ -602,13 +620,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Souleymane Sagnan",
+          "name": "Maik Nawrocki",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Maik Nawrocki",
+          "name": "Souleymane Sagnan",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -650,7 +668,7 @@
           "squad": "PRO"
         },
         {
-          "name": "Andrija Bulatovic",
+          "name": "Andrija Bulatović",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
@@ -686,7 +704,7 @@
           "squad": "PRO"
         },
         {
-          "name": "Michal Skoras",
+          "name": "Michał Skóraś",
           "pos": "AiG",
           "posGroup": "ATT",
           "squad": "PRO"
@@ -747,6 +765,12 @@
         },
         {
           "name": "Sidi Dioumanara",
+          "pos": "DC",
+          "posGroup": "DEF",
+          "squad": "U19"
+        },
+        {
+          "name": "Madi Gnonlonfoun",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "U19"
@@ -836,6 +860,12 @@
           "squad": "U19"
         },
         {
+          "name": "Boubacar Diakité",
+          "pos": "AiD",
+          "posGroup": "ATT",
+          "squad": "U19"
+        },
+        {
           "name": "Nawfel El Ouaroudi",
           "pos": "AiD",
           "posGroup": "ATT",
@@ -891,12 +921,6 @@
         },
         {
           "name": "Baptiste Brissez",
-          "pos": "D",
-          "posGroup": "MID",
-          "squad": "U17"
-        },
-        {
-          "name": "Noah Sivatte",
           "pos": "D",
           "posGroup": "MID",
           "squad": "U17"
@@ -962,6 +986,12 @@
           "squad": "U17"
         },
         {
+          "name": "Noah Sivatte",
+          "pos": "ArG",
+          "posGroup": "DEF",
+          "squad": "U17"
+        },
+        {
           "name": "Djibril Chambel",
           "pos": "ArG",
           "posGroup": "DEF",
@@ -1007,12 +1037,6 @@
           "name": "Khalil Stambouli",
           "pos": "MO",
           "posGroup": "MID",
-          "squad": "U17"
-        },
-        {
-          "name": "Boubacar Diakité",
-          "pos": "AiD",
-          "posGroup": "ATT",
           "squad": "U17"
         },
         {
@@ -1083,13 +1107,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Isaac Cossier",
+          "name": "Tanguy Nianzou",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Tanguy Nianzou",
+          "name": "Isaac Cossier",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -1113,13 +1137,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Loun Srdanovic",
+          "name": "Maxima Goffi",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Maxima Goffi",
+          "name": "Loun Srdanovic",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -1155,6 +1179,12 @@
           "squad": "PRO"
         },
         {
+          "name": "Soriba Diaoune",
+          "pos": "AiG",
+          "posGroup": "ATT",
+          "squad": "PRO"
+        },
+        {
           "name": "Başar Önal",
           "pos": "AiG",
           "posGroup": "ATT",
@@ -1162,12 +1192,6 @@
         },
         {
           "name": "Osame Sahraoui",
-          "pos": "AiG",
-          "posGroup": "ATT",
-          "squad": "PRO"
-        },
-        {
-          "name": "Soriba Diaoune",
           "pos": "AiG",
           "posGroup": "ATT",
           "squad": "PRO"
@@ -1317,12 +1341,6 @@
           "squad": "U19"
         },
         {
-          "name": "Hacène Zaanane",
-          "pos": "D",
-          "posGroup": "MID",
-          "squad": "U19"
-        },
-        {
           "name": "Mouad Gounfissi",
           "pos": "DC",
           "posGroup": "DEF",
@@ -1342,6 +1360,12 @@
         },
         {
           "name": "Kassim Nyabenda",
+          "pos": "DC",
+          "posGroup": "DEF",
+          "squad": "U19"
+        },
+        {
+          "name": "Hacène Zaanane",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "U19"
@@ -1648,13 +1672,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Ruben Kluivert",
+          "name": "Felix Bacher",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Felix Bacher",
+          "name": "Ruben Kluivert",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -1726,12 +1750,6 @@
           "squad": "PRO"
         },
         {
-          "name": "Khalis Merah",
-          "pos": "MC",
-          "posGroup": "MID",
-          "squad": "PRO"
-        },
-        {
           "name": "Noah Nartey",
           "pos": "MC",
           "posGroup": "MID",
@@ -1750,19 +1768,25 @@
           "squad": "PRO"
         },
         {
+          "name": "Khalis Merah",
+          "pos": "MO",
+          "posGroup": "MID",
+          "squad": "PRO"
+        },
+        {
           "name": "Keito Nakamura",
           "pos": "AiG",
           "posGroup": "ATT",
           "squad": "PRO"
         },
         {
-          "name": "Rémi Himbert",
+          "name": "Julien Duranville",
           "pos": "AiG",
           "posGroup": "ATT",
           "squad": "PRO"
         },
         {
-          "name": "Julien Duranville",
+          "name": "Rémi Himbert",
           "pos": "AiG",
           "posGroup": "ATT",
           "squad": "PRO"
@@ -2200,12 +2224,6 @@
           "squad": "U17"
         },
         {
-          "name": "Bojan Zekovic",
-          "pos": "AC",
-          "posGroup": "ATT",
-          "squad": "U17"
-        },
-        {
           "name": "Yaden N'Guessan",
           "pos": "AC",
           "posGroup": "ATT",
@@ -2256,6 +2274,12 @@
         },
         {
           "name": "Théo Vermot",
+          "pos": "GdB",
+          "posGroup": "GK",
+          "squad": "PRO"
+        },
+        {
+          "name": "Ibrahim Gomis",
           "pos": "GdB",
           "posGroup": "GK",
           "squad": "PRO"
@@ -2765,12 +2789,6 @@
           "squad": "U17"
         },
         {
-          "name": "Isaac Mohamed Iman",
-          "pos": "D",
-          "posGroup": "MID",
-          "squad": "U17"
-        },
-        {
           "name": "Aaron Tinelle",
           "pos": "DC",
           "posGroup": "DEF",
@@ -2814,6 +2832,12 @@
         },
         {
           "name": "Ziryab Benkoukouh",
+          "pos": "ArG",
+          "posGroup": "DEF",
+          "squad": "U17"
+        },
+        {
+          "name": "Isaac Mohamed Iman",
           "pos": "ArG",
           "posGroup": "DEF",
           "squad": "U17"
@@ -2922,13 +2946,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Nicolas Lemaître",
+          "name": "Kilian Belazzoug",
           "pos": "GdB",
           "posGroup": "GK",
           "squad": "PRO"
         },
         {
-          "name": "Kilian Belazzoug",
+          "name": "Nicolas Lemaître",
           "pos": "GdB",
           "posGroup": "GK",
           "squad": "PRO"
@@ -2958,25 +2982,25 @@
           "squad": "PRO"
         },
         {
-          "name": "Quentin Merlin",
-          "pos": "ArG",
-          "posGroup": "DEF",
-          "squad": "PRO"
-        },
-        {
           "name": "Mahamadou Nagida",
           "pos": "ArG",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Przemyslaw Frankowski",
-          "pos": "ArD",
+          "name": "Quentin Merlin",
+          "pos": "ArG",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
           "name": "Bryan Reynolds",
+          "pos": "ArD",
+          "posGroup": "DEF",
+          "squad": "PRO"
+        },
+        {
+          "name": "Przemyslaw Frankowski",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -3018,13 +3042,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Ayanda Sishuba",
+          "name": "Henrick Do Marcolino",
           "pos": "MO",
           "posGroup": "MID",
           "squad": "PRO"
         },
         {
-          "name": "Henrick Do Marcolino",
+          "name": "Ayanda Sishuba",
           "pos": "MO",
           "posGroup": "MID",
           "squad": "PRO"
@@ -3288,12 +3312,6 @@
           "squad": "U19"
         },
         {
-          "name": "Noah Loufoundou",
-          "pos": "MC",
-          "posGroup": "MID",
-          "squad": "U19"
-        },
-        {
           "name": "Alexis Bernard",
           "pos": "MD",
           "posGroup": "MID",
@@ -3309,6 +3327,12 @@
           "name": "Maxime Paredes Gonzalez",
           "pos": "MO",
           "posGroup": "MID",
+          "squad": "U19"
+        },
+        {
+          "name": "Noah Loufoundou",
+          "pos": "AiG",
+          "posGroup": "ATT",
           "squad": "U19"
         },
         {
@@ -3414,12 +3438,6 @@
           "squad": "U17"
         },
         {
-          "name": "Lohan Vibert",
-          "pos": "MC",
-          "posGroup": "MID",
-          "squad": "U17"
-        },
-        {
           "name": "Timéo Pereira",
           "pos": "MC",
           "posGroup": "MID",
@@ -3433,6 +3451,12 @@
         },
         {
           "name": "Ugo Jira",
+          "pos": "MC",
+          "posGroup": "MID",
+          "squad": "U17"
+        },
+        {
+          "name": "Lohan Vibert",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "U17"
@@ -3492,7 +3516,7 @@
           "squad": "U17"
         }
       ],
-      "coach": "Franck Haise"
+      "coach": "Sébastien Tambouret"
     },
     {
       "id": "asm",
@@ -3517,13 +3541,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Christian Mawissa",
+          "name": "Sadibou Sané",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Sadibou Sané",
+          "name": "Christian Mawissa",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -3583,13 +3607,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Pape Cabral",
+          "name": "Edan Diop",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
         },
         {
-          "name": "Edan Diop",
+          "name": "Pape Cabral",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
@@ -3643,13 +3667,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Mika Biereth",
+          "name": "Paris Brunner",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "PRO"
         },
         {
-          "name": "Paris Brunner",
+          "name": "Mika Biereth",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "PRO"
@@ -4682,6 +4706,12 @@
           "squad": "U17"
         },
         {
+          "name": "Moriba Sissoko",
+          "pos": "MC",
+          "posGroup": "MID",
+          "squad": "U17"
+        },
+        {
           "name": "Yanis Bouataoun",
           "pos": "MO",
           "posGroup": "MID",
@@ -4761,13 +4791,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Formose Mendy",
+          "name": "Nathaniel Adjei",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Nathaniel Adjei",
+          "name": "Isaak Touré",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -4779,7 +4809,7 @@
           "squad": "PRO"
         },
         {
-          "name": "Isaak Touré",
+          "name": "Formose Mendy",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -4797,13 +4827,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Alec Georgen",
+          "name": "Dembo Sylla",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Dembo Sylla",
+          "name": "Alec Georgen",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -4875,13 +4905,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Mohamed Bamba",
+          "name": "Mamadou Koné",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "PRO"
         },
         {
-          "name": "Mamadou Koné",
+          "name": "Mohamed Bamba",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "PRO"
@@ -4929,12 +4959,6 @@
           "squad": "B"
         },
         {
-          "name": "Noam Marchal",
-          "pos": "DC",
-          "posGroup": "DEF",
-          "squad": "B"
-        },
-        {
           "name": "Stevan Siba",
           "pos": "DC",
           "posGroup": "DEF",
@@ -4954,12 +4978,6 @@
         },
         {
           "name": "Matis Brault",
-          "pos": "ArD",
-          "posGroup": "DEF",
-          "squad": "B"
-        },
-        {
-          "name": "Jai Semenyo",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "B"
@@ -5217,12 +5235,6 @@
           "squad": "U17"
         },
         {
-          "name": "Maehiti Vahirua",
-          "pos": "D",
-          "posGroup": "MID",
-          "squad": "U17"
-        },
-        {
           "name": "Marwan Saka",
           "pos": "DC",
           "posGroup": "DEF",
@@ -5356,13 +5368,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Rasmus Nicolaisen",
+          "name": "Seny Koumbassa",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Seny Koumbassa",
+          "name": "Rasmus Nicolaisen",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -5398,13 +5410,19 @@
           "squad": "PRO"
         },
         {
+          "name": "Cristian Cásseres Jr.",
+          "pos": "MC",
+          "posGroup": "MID",
+          "squad": "PRO"
+        },
+        {
           "name": "Alexis Vossah",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
         },
         {
-          "name": "Cristian Cásseres Jr.",
+          "name": "Thomas Jørgensen",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
@@ -5416,7 +5434,7 @@
           "squad": "PRO"
         },
         {
-          "name": "Thomas Jørgensen",
+          "name": "Aymen Amaaouch",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
@@ -5429,12 +5447,6 @@
         },
         {
           "name": "Niklas Schmidt",
-          "pos": "MC",
-          "posGroup": "MID",
-          "squad": "PRO"
-        },
-        {
-          "name": "Aymen Amaaouch",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
@@ -5458,13 +5470,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Santiago Hidalgo",
+          "name": "Casper Tengstedt",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "PRO"
         },
         {
-          "name": "Casper Tengstedt",
+          "name": "Santiago Hidalgo",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "PRO"
@@ -5734,6 +5746,12 @@
           "squad": "U17"
         },
         {
+          "name": "Medine Zegaoui",
+          "pos": "MDC",
+          "posGroup": "MID",
+          "squad": "U17"
+        },
+        {
           "name": "Lorenzo Calandra",
           "pos": "MC",
           "posGroup": "MID",
@@ -5794,12 +5812,6 @@
           "squad": "U17"
         },
         {
-          "name": "Medine Zegaoui",
-          "pos": "AC",
-          "posGroup": "ATT",
-          "squad": "U17"
-        },
-        {
           "name": "Mohamed-James Sacko",
           "pos": "AC",
           "posGroup": "ATT",
@@ -5849,13 +5861,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Moustapha Mbow",
+          "name": "Otávio",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Otávio",
+          "name": "Moustapha Mbow",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -6474,13 +6486,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Brendan Chardonnet",
+          "name": "Gautier Lloris",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Gautier Lloris",
+          "name": "Brendan Chardonnet",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -6498,13 +6510,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Kenny Lala",
+          "name": "Luck Zogbé",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Luck Zogbé",
+          "name": "Kenny Lala",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -6528,13 +6540,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Joseph Nonge",
+          "name": "Lucas Tousart",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
         },
         {
-          "name": "Lucas Tousart",
+          "name": "Joseph Nonge",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
@@ -6552,13 +6564,19 @@
           "squad": "PRO"
         },
         {
+          "name": "Noah Edjouma",
+          "pos": "AiD",
+          "posGroup": "ATT",
+          "squad": "PRO"
+        },
+        {
           "name": "Giovani Versini",
           "pos": "AiD",
           "posGroup": "ATT",
           "squad": "PRO"
         },
         {
-          "name": "Noah Edjouma",
+          "name": "Ibrahim Yayiya Kanté",
           "pos": "AiD",
           "posGroup": "ATT",
           "squad": "PRO"
@@ -6570,13 +6588,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Mama Baldé",
+          "name": "Ludovic Ajorque",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "PRO"
         },
         {
-          "name": "Ludovic Ajorque",
+          "name": "Mama Baldé",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "PRO"
@@ -6672,12 +6690,6 @@
           "squad": "B"
         },
         {
-          "name": "Yannis Rabrun-Nellec",
-          "pos": "MO",
-          "posGroup": "MID",
-          "squad": "B"
-        },
-        {
           "name": "Abdoul Samaké",
           "pos": "AiG",
           "posGroup": "ATT",
@@ -6686,12 +6698,6 @@
         {
           "name": "Samba Diop",
           "pos": "AiG",
-          "posGroup": "ATT",
-          "squad": "B"
-        },
-        {
-          "name": "Ibrahim Yayiya Kanté",
-          "pos": "AiD",
           "posGroup": "ATT",
           "squad": "B"
         },
@@ -6709,6 +6715,12 @@
         },
         {
           "name": "Darri Tifra",
+          "pos": "AC",
+          "posGroup": "ATT",
+          "squad": "B"
+        },
+        {
+          "name": "Yannis Rabrun-Nellec",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "B"
@@ -6997,13 +7009,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Jordan Lefort",
+          "name": "Maël Gernigon",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Maël Gernigon",
+          "name": "Jordan Lefort",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -7021,13 +7033,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Marius Louër",
+          "name": "Carlens Arcus",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Carlens Arcus",
+          "name": "Marius Louër",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -7075,13 +7087,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Harouna Djibirin",
+          "name": "Jim Allevinah",
           "pos": "AiD",
           "posGroup": "ATT",
           "squad": "PRO"
         },
         {
-          "name": "Jim Allevinah",
+          "name": "Harouna Djibirin",
           "pos": "AiD",
           "posGroup": "ATT",
           "squad": "PRO"
@@ -7436,13 +7448,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Timothée Pembélé",
+          "name": "Djibril Ouziad",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Djibril Ouziad",
+          "name": "Timothée Pembélé",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -7454,13 +7466,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Mathéo Bodmer",
+          "name": "Daren Mosengo",
           "pos": "MDC",
           "posGroup": "MID",
           "squad": "PRO"
         },
         {
-          "name": "Daren Mosengo",
+          "name": "Mathéo Bodmer",
           "pos": "MDC",
           "posGroup": "MID",
           "squad": "PRO"
@@ -7472,13 +7484,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Simon Ebonog",
+          "name": "Amir Richardson",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
         },
         {
-          "name": "Amir Richardson",
+          "name": "Simon Ebonog",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
@@ -7510,6 +7522,12 @@
         {
           "name": "Felix Mambimbi",
           "pos": "AiG",
+          "posGroup": "ATT",
+          "squad": "PRO"
+        },
+        {
+          "name": "Hakim Dongopandji",
+          "pos": "AiD",
           "posGroup": "ATT",
           "squad": "PRO"
         },
@@ -7574,6 +7592,12 @@
           "squad": "B"
         },
         {
+          "name": "Yadali Bayo",
+          "pos": "MDC",
+          "posGroup": "MID",
+          "squad": "B"
+        },
+        {
           "name": "Adams Diabaté",
           "pos": "MDC",
           "posGroup": "MID",
@@ -7583,12 +7607,6 @@
           "name": "Ilyan Belloui",
           "pos": "MC",
           "posGroup": "MID",
-          "squad": "B"
-        },
-        {
-          "name": "Hakim Dongopandji",
-          "pos": "AiD",
-          "posGroup": "ATT",
           "squad": "B"
         },
         {
@@ -7814,12 +7832,6 @@
           "squad": "U17"
         },
         {
-          "name": "Timéo Touroul",
-          "pos": "GdB",
-          "posGroup": "GK",
-          "squad": "U17"
-        },
-        {
           "name": "Alexandre Montagnac",
           "pos": "D",
           "posGroup": "MID",
@@ -7977,13 +7989,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Sinaly Diomandé",
+          "name": "Axel Tuanzebe",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Axel Tuanzebe",
+          "name": "Sinaly Diomandé",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -8037,19 +8049,19 @@
           "squad": "PRO"
         },
         {
-          "name": "Ackah-Tidiane Zoukrou",
+          "name": "Rayan Mandengue",
           "pos": "ArG",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Marvin Senaya",
+          "name": "Lamine Sy",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Lamine Sy",
+          "name": "Marvin Senaya",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -8067,13 +8079,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Assane Dioussé",
+          "name": "Lamfia Dioubaté",
           "pos": "MDC",
           "posGroup": "MID",
           "squad": "PRO"
         },
         {
-          "name": "Lamfia Dioubaté",
+          "name": "Assane Dioussé",
           "pos": "MDC",
           "posGroup": "MID",
           "squad": "PRO"
@@ -8121,12 +8133,6 @@
           "squad": "PRO"
         },
         {
-          "name": "Rayan Mandengue",
-          "pos": "AiG",
-          "posGroup": "ATT",
-          "squad": "PRO"
-        },
-        {
           "name": "Mamoudou Cissokho",
           "pos": "AiD",
           "posGroup": "ATT",
@@ -8169,7 +8175,7 @@
           "squad": "B"
         },
         {
-          "name": "Pierre Réale",
+          "name": "Pierre Reale",
           "pos": "GdB",
           "posGroup": "GK",
           "squad": "B"
@@ -8195,6 +8201,12 @@
         {
           "name": "Ata-Yis Onday Nianga",
           "pos": "DC",
+          "posGroup": "DEF",
+          "squad": "B"
+        },
+        {
+          "name": "Ackah-Tidiane Zoukrou",
+          "pos": "ArG",
           "posGroup": "DEF",
           "squad": "B"
         },
@@ -8296,6 +8308,12 @@
         },
         {
           "name": "Youssef Khoudda",
+          "pos": "AC",
+          "posGroup": "ATT",
+          "squad": "B"
+        },
+        {
+          "name": "Xiangxin Wei",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "B"
@@ -8493,12 +8511,6 @@
           "squad": "U17"
         },
         {
-          "name": "Yannis Turpin",
-          "pos": "MC",
-          "posGroup": "MID",
-          "squad": "U17"
-        },
-        {
           "name": "Imhmed Isheil",
           "pos": "MC",
           "posGroup": "MID",
@@ -8596,6 +8608,12 @@
           "squad": "PRO"
         },
         {
+          "name": "Xavier Mandza",
+          "pos": "DC",
+          "posGroup": "DEF",
+          "squad": "PRO"
+        },
+        {
           "name": "Antoine Mendy",
           "pos": "DC",
           "posGroup": "DEF",
@@ -8614,13 +8632,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Alidu Seidu",
+          "name": "Mohamed Abdelmonem",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Mohamed Abdelmonem",
+          "name": "Alidu Seidu",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -8650,7 +8668,7 @@
           "squad": "PRO"
         },
         {
-          "name": "Xavier Mandza",
+          "name": "Djibril Coulibaly",
           "pos": "MDC",
           "posGroup": "MID",
           "squad": "PRO"
@@ -8680,19 +8698,7 @@
           "squad": "PRO"
         },
         {
-          "name": "Nassim Laarej",
-          "pos": "MC",
-          "posGroup": "MID",
-          "squad": "PRO"
-        },
-        {
           "name": "Hicham Boudaoui",
-          "pos": "MC",
-          "posGroup": "MID",
-          "squad": "PRO"
-        },
-        {
-          "name": "Djibril Coulibaly",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
@@ -8705,6 +8711,12 @@
         },
         {
           "name": "Issiaga Camara",
+          "pos": "MC",
+          "posGroup": "MID",
+          "squad": "PRO"
+        },
+        {
+          "name": "Nassim Laarej",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
@@ -8778,6 +8790,12 @@
         {
           "name": "Mickaël Buscher",
           "pos": "AiG",
+          "posGroup": "ATT",
+          "squad": "B"
+        },
+        {
+          "name": "Maxime Barudio",
+          "pos": "AC",
           "posGroup": "ATT",
           "squad": "B"
         },
@@ -9191,13 +9209,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Ismaël Boura",
+          "name": "Anis Ouzenadji",
           "pos": "ArG",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Anis Ouzenadji",
+          "name": "Ismaël Boura",
           "pos": "ArG",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -9738,13 +9756,13 @@
           "squad": "PRO"
         },
         {
-          "name": "Théo Eyoum",
+          "name": "Harold Voyer",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Harold Voyer",
+          "name": "Théo Eyoum",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -9768,19 +9786,13 @@
           "squad": "PRO"
         },
         {
-          "name": "João Almeida",
-          "pos": "ArG",
-          "posGroup": "DEF",
-          "squad": "PRO"
-        },
-        {
-          "name": "Lucas Buades",
+          "name": "Rayan Bamba",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
         },
         {
-          "name": "Rayan Bamba",
+          "name": "Lucas Buades",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -9810,6 +9822,12 @@
           "squad": "PRO"
         },
         {
+          "name": "Daouda Traoré",
+          "pos": "MC",
+          "posGroup": "MID",
+          "squad": "PRO"
+        },
+        {
           "name": "Jean Vercruysse",
           "pos": "MC",
           "posGroup": "MID",
@@ -9817,12 +9835,6 @@
         },
         {
           "name": "Edwin Quarshie",
-          "pos": "MC",
-          "posGroup": "MID",
-          "squad": "PRO"
-        },
-        {
-          "name": "Daouda Traoré",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "PRO"
@@ -9918,6 +9930,12 @@
           "squad": "B"
         },
         {
+          "name": "João Almeida",
+          "pos": "ArG",
+          "posGroup": "DEF",
+          "squad": "B"
+        },
+        {
           "name": "Mathis Gaudin",
           "pos": "ArG",
           "posGroup": "DEF",
@@ -9944,12 +9962,6 @@
         {
           "name": "Yanis Daoud",
           "pos": "MDC",
-          "posGroup": "MID",
-          "squad": "B"
-        },
-        {
-          "name": "Arthur Chevereau",
-          "pos": "MC",
           "posGroup": "MID",
           "squad": "B"
         },
@@ -9986,6 +9998,12 @@
         {
           "name": "Adnane Kharroubi",
           "pos": "AiD",
+          "posGroup": "ATT",
+          "squad": "B"
+        },
+        {
+          "name": "Enzo Vagner",
+          "pos": "AC",
           "posGroup": "ATT",
           "squad": "B"
         },
