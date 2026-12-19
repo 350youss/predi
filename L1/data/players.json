@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated": "2026-12-18T10:32:30",
+  "updated": "2026-12-19T09:54:15",
   "clubs": [
     {
       "id": "psg",
@@ -469,6 +469,12 @@
           "squad": "U17"
         },
         {
+          "name": "Harris Abloh",
+          "pos": "D",
+          "posGroup": "MID",
+          "squad": "U17"
+        },
+        {
           "name": "Jordan Gervelain",
           "pos": "ArG",
           "posGroup": "DEF",
@@ -614,7 +620,7 @@
           "squad": "PRO"
         },
         {
-          "name": "Nidal Celik",
+          "name": "Nidal Čelik",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -1762,7 +1768,7 @@
           "squad": "PRO"
         },
         {
-          "name": "Pavel Sulc",
+          "name": "Pavel Šulc",
           "pos": "MO",
           "posGroup": "MID",
           "squad": "PRO"
@@ -2069,6 +2075,12 @@
         },
         {
           "name": "Mathieu Hoareau",
+          "pos": "AC",
+          "posGroup": "ATT",
+          "squad": "U19"
+        },
+        {
+          "name": "Bakari Sissoko",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "U19"
@@ -3000,7 +3012,7 @@
           "squad": "PRO"
         },
         {
-          "name": "Przemyslaw Frankowski",
+          "name": "Przemysław Frankowski",
           "pos": "ArD",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -3516,7 +3528,7 @@
           "squad": "U17"
         }
       ],
-      "coach": "Sébastien Tambouret"
+      "coach": "Walid Regragui"
     },
     {
       "id": "asm",
@@ -4130,7 +4142,7 @@
           "squad": "PRO"
         },
         {
-          "name": "Milosz Piekutowski",
+          "name": "Miłosz Piekutowski",
           "pos": "GdB",
           "posGroup": "GK",
           "squad": "PRO"
@@ -6600,12 +6612,6 @@
           "squad": "PRO"
         },
         {
-          "name": "Mathis Lainé",
-          "pos": "AC",
-          "posGroup": "ATT",
-          "squad": "PRO"
-        },
-        {
           "name": "Nando Martinez",
           "pos": "GdB",
           "posGroup": "GK",
@@ -6708,7 +6714,7 @@
           "squad": "B"
         },
         {
-          "name": "Mathis Lainé",
+          "name": "Cheick Kanté",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "B"
@@ -6848,12 +6854,6 @@
         {
           "name": "Romain Decker",
           "pos": "AiD",
-          "posGroup": "ATT",
-          "squad": "U19"
-        },
-        {
-          "name": "Cheick Kanté",
-          "pos": "AC",
           "posGroup": "ATT",
           "squad": "U19"
         },
@@ -9930,12 +9930,6 @@
           "squad": "B"
         },
         {
-          "name": "João Almeida",
-          "pos": "ArG",
-          "posGroup": "DEF",
-          "squad": "B"
-        },
-        {
           "name": "Mathis Gaudin",
           "pos": "ArG",
           "posGroup": "DEF",
@@ -10015,12 +10009,6 @@
         },
         {
           "name": "Tayson Franquet",
-          "pos": "AC",
-          "posGroup": "ATT",
-          "squad": "B"
-        },
-        {
-          "name": "Samuel Tamegni",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "B"
