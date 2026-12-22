@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated": "2026-12-21T11:44:34",
+  "updated": "2026-12-22T11:03:55",
   "clubs": [
     {
       "id": "psg",
@@ -1043,12 +1043,6 @@
           "name": "Khalil Stambouli",
           "pos": "MO",
           "posGroup": "MID",
-          "squad": "U17"
-        },
-        {
-          "name": "Yanis Niakaté",
-          "pos": "AiD",
-          "posGroup": "ATT",
           "squad": "U17"
         },
         {
@@ -5235,12 +5229,6 @@
           "squad": "U17"
         },
         {
-          "name": "Kingsley Junior Nzeribe",
-          "pos": "D",
-          "posGroup": "MID",
-          "squad": "U17"
-        },
-        {
           "name": "Loïc Dupuy",
           "pos": "D",
           "posGroup": "MID",
@@ -5344,6 +5332,12 @@
         },
         {
           "name": "Paul Robert",
+          "pos": "AC",
+          "posGroup": "ATT",
+          "squad": "U17"
+        },
+        {
+          "name": "Kingsley Junior Nzeribe",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "U17"
@@ -6450,6 +6444,12 @@
         },
         {
           "name": "Aaron Essomba",
+          "pos": "AiD",
+          "posGroup": "ATT",
+          "squad": "U17"
+        },
+        {
+          "name": "Yanis Niakaté",
           "pos": "AiD",
           "posGroup": "ATT",
           "squad": "U17"
@@ -8530,12 +8530,6 @@
         },
         {
           "name": "Tiago Neves",
-          "pos": "MC",
-          "posGroup": "MID",
-          "squad": "U17"
-        },
-        {
-          "name": "El Boudallaye",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "U17"
