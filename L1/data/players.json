@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated": "2026-12-26T11:01:05",
+  "updated": "2026-12-27T10:59:16",
   "clubs": [
     {
       "id": "psg",
@@ -199,6 +199,12 @@
           "squad": "B"
         },
         {
+          "name": "Aissa Bahia",
+          "pos": "DC",
+          "posGroup": "DEF",
+          "squad": "B"
+        },
+        {
           "name": "Merdi Ngonda",
           "pos": "ArG",
           "posGroup": "DEF",
@@ -284,12 +290,6 @@
         },
         {
           "name": "Balla Cissokho",
-          "pos": "AC",
-          "posGroup": "ATT",
-          "squad": "B"
-        },
-        {
-          "name": "Eddrick Renoir",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "B"
@@ -1275,6 +1275,12 @@
           "squad": "B"
         },
         {
+          "name": "Amaury Charlier",
+          "pos": "ArD",
+          "posGroup": "DEF",
+          "squad": "B"
+        },
+        {
           "name": "Ramses Imbondo",
           "pos": "MDC",
           "posGroup": "MID",
@@ -1293,9 +1299,27 @@
           "squad": "B"
         },
         {
+          "name": "Bassekou Fofana",
+          "pos": "MDC",
+          "posGroup": "MID",
+          "squad": "B"
+        },
+        {
+          "name": "Raphaël Coulibaly",
+          "pos": "MC",
+          "posGroup": "MID",
+          "squad": "B"
+        },
+        {
           "name": "Saad Boussadia",
           "pos": "MO",
           "posGroup": "MID",
+          "squad": "B"
+        },
+        {
+          "name": "Tiago Morais",
+          "pos": "AiG",
+          "posGroup": "ATT",
           "squad": "B"
         },
         {
@@ -1312,6 +1336,18 @@
         },
         {
           "name": "Angel Yondjo",
+          "pos": "AC",
+          "posGroup": "ATT",
+          "squad": "B"
+        },
+        {
+          "name": "Evrack Nkounkou",
+          "pos": "AC",
+          "posGroup": "ATT",
+          "squad": "B"
+        },
+        {
+          "name": "Aissam Guira",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "B"
@@ -1408,6 +1444,12 @@
         },
         {
           "name": "Keziah Moreira",
+          "pos": "MDC",
+          "posGroup": "MID",
+          "squad": "U19"
+        },
+        {
+          "name": "Bassekou Fofana",
           "pos": "MDC",
           "posGroup": "MID",
           "squad": "U19"
@@ -1535,12 +1577,6 @@
         {
           "name": "Antoine Goubo",
           "pos": "MC",
-          "posGroup": "MID",
-          "squad": "U17"
-        },
-        {
-          "name": "Bassekou Fofana",
-          "pos": "MDC",
           "posGroup": "MID",
           "squad": "U17"
         },
@@ -2261,6 +2297,12 @@
         },
         {
           "name": "Idriss Rout",
+          "pos": "AC",
+          "posGroup": "ATT",
+          "squad": "U17"
+        },
+        {
+          "name": "Kyllian Hidouche",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "U17"
@@ -3066,6 +3108,12 @@
           "squad": "PRO"
         },
         {
+          "name": "Eliezer Mayenda",
+          "pos": "AiD",
+          "posGroup": "ATT",
+          "squad": "PRO"
+        },
+        {
           "name": "Mousa Al-Tamari",
           "pos": "AiD",
           "posGroup": "ATT",
@@ -3085,12 +3133,6 @@
         },
         {
           "name": "Estéban Lepaul",
-          "pos": "AC",
-          "posGroup": "ATT",
-          "squad": "PRO"
-        },
-        {
-          "name": "Eliezer Mayenda",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "PRO"
@@ -3204,12 +3246,6 @@
           "squad": "B"
         },
         {
-          "name": "Steven Gaote",
-          "pos": "AiD",
-          "posGroup": "ATT",
-          "squad": "B"
-        },
-        {
           "name": "Mohamed Chebbi",
           "pos": "AiD",
           "posGroup": "ATT",
@@ -3265,12 +3301,6 @@
         },
         {
           "name": "Antoine Vauléon",
-          "pos": "DC",
-          "posGroup": "DEF",
-          "squad": "U19"
-        },
-        {
-          "name": "Sacha Mandanda",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "U19"
@@ -3338,6 +3368,12 @@
         {
           "name": "Noah Loufoundou",
           "pos": "AiG",
+          "posGroup": "ATT",
+          "squad": "U19"
+        },
+        {
+          "name": "Steven Gaote",
+          "pos": "AiD",
           "posGroup": "ATT",
           "squad": "U19"
         },
@@ -3571,7 +3607,7 @@
           "squad": "PRO"
         },
         {
-          "name": "Samuel Nibombe",
+          "name": "Samuel Nibombé",
           "pos": "DC",
           "posGroup": "DEF",
           "squad": "PRO"
@@ -3967,12 +4003,6 @@
           "squad": "U17"
         },
         {
-          "name": "Emerick Totokolo",
-          "pos": "D",
-          "posGroup": "MID",
-          "squad": "U17"
-        },
-        {
           "name": "Noam Oualli",
           "pos": "D",
           "posGroup": "MID",
@@ -3994,6 +4024,12 @@
           "name": "Maxime-Olivier Heuyot Tobit",
           "pos": "D",
           "posGroup": "MID",
+          "squad": "U17"
+        },
+        {
+          "name": "Emerick Totokolo",
+          "pos": "DC",
+          "posGroup": "DEF",
           "squad": "U17"
         },
         {
@@ -6017,12 +6053,6 @@
           "squad": "B"
         },
         {
-          "name": "Killian Prouchet",
-          "pos": "DC",
-          "posGroup": "DEF",
-          "squad": "B"
-        },
-        {
           "name": "Tilouan Boleda",
           "pos": "DC",
           "posGroup": "DEF",
@@ -6041,12 +6071,6 @@
           "squad": "B"
         },
         {
-          "name": "Nadir Djalti",
-          "pos": "MDC",
-          "posGroup": "MID",
-          "squad": "B"
-        },
-        {
           "name": "Mohamed Sesay",
           "pos": "MC",
           "posGroup": "MID",
@@ -6054,12 +6078,6 @@
         },
         {
           "name": "Kamil El Kit",
-          "pos": "MC",
-          "posGroup": "MID",
-          "squad": "B"
-        },
-        {
-          "name": "Lionel Ekoule",
           "pos": "MC",
           "posGroup": "MID",
           "squad": "B"
@@ -6095,18 +6113,6 @@
           "squad": "B"
         },
         {
-          "name": "Nelson Lung",
-          "pos": "AiD",
-          "posGroup": "ATT",
-          "squad": "B"
-        },
-        {
-          "name": "Djibril Diagouraga",
-          "pos": "AC",
-          "posGroup": "ATT",
-          "squad": "B"
-        },
-        {
           "name": "Isaac Lufuiku",
           "pos": "AC",
           "posGroup": "ATT",
@@ -6114,12 +6120,6 @@
         },
         {
           "name": "Mohamed Dao",
-          "pos": "AC",
-          "posGroup": "ATT",
-          "squad": "B"
-        },
-        {
-          "name": "Jahly Jean-Noël",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "B"
@@ -6660,12 +6660,6 @@
           "squad": "B"
         },
         {
-          "name": "Nathan Thomas",
-          "pos": "ArD",
-          "posGroup": "DEF",
-          "squad": "B"
-        },
-        {
           "name": "Hugo Bourgoin",
           "pos": "MC",
           "posGroup": "MID",
@@ -6798,6 +6792,12 @@
           "squad": "U19"
         },
         {
+          "name": "Nathan Thomas",
+          "pos": "ArD",
+          "posGroup": "DEF",
+          "squad": "U19"
+        },
+        {
           "name": "Aldrig Colin",
           "pos": "ArD",
           "posGroup": "DEF",
@@ -6865,6 +6865,12 @@
         },
         {
           "name": "Jaden Choisy",
+          "pos": "AC",
+          "posGroup": "ATT",
+          "squad": "U19"
+        },
+        {
+          "name": "Abderaouf Batli",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "U19"
@@ -6961,12 +6967,6 @@
         },
         {
           "name": "Rhony George",
-          "pos": "AC",
-          "posGroup": "ATT",
-          "squad": "U17"
-        },
-        {
-          "name": "Abderaouf Batli",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "U17"
@@ -8229,12 +8229,6 @@
           "squad": "B"
         },
         {
-          "name": "Kilyan Kenne Mouafo",
-          "pos": "MDC",
-          "posGroup": "MID",
-          "squad": "B"
-        },
-        {
           "name": "Elyes Saïdi",
           "pos": "MC",
           "posGroup": "MID",
@@ -8295,12 +8289,6 @@
           "squad": "B"
         },
         {
-          "name": "Ailton Gomes",
-          "pos": "AiD",
-          "posGroup": "ATT",
-          "squad": "B"
-        },
-        {
           "name": "Ryan Rodin",
           "pos": "AC",
           "posGroup": "ATT",
@@ -8314,12 +8302,6 @@
         },
         {
           "name": "Xiangxin Wei",
-          "pos": "AC",
-          "posGroup": "ATT",
-          "squad": "B"
-        },
-        {
-          "name": "Tony Mendy",
           "pos": "AC",
           "posGroup": "ATT",
           "squad": "B"
@@ -8409,6 +8391,12 @@
           "squad": "U19"
         },
         {
+          "name": "Kilyan Kenne Mouafo",
+          "pos": "MDC",
+          "posGroup": "MID",
+          "squad": "U19"
+        },
+        {
           "name": "Housny Talla",
           "pos": "MC",
           "posGroup": "MID",
@@ -8441,6 +8429,12 @@
         {
           "name": "Mathis-Tony Loué",
           "pos": "AiG",
+          "posGroup": "ATT",
+          "squad": "U19"
+        },
+        {
+          "name": "Ailton Gomes",
+          "pos": "AiD",
           "posGroup": "ATT",
           "squad": "U19"
         },
