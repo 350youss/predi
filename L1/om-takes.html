@@ -82,6 +82,30 @@ details.rest .take .txt{color:var(--sub);}
 
 .empty{margin-top:14px;font-size:13px;color:var(--muted);}
 
+/* ---------------- tri ---------------- */
+:root{--keep:#4cc38a;--maybe:#e2a53f;}
+.tabs{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+@media (max-width:640px){.tabs{grid-template-columns:repeat(2,1fr);}}
+.tab{--c:var(--om);font-family:var(--body);text-align:left;background:var(--panel);border:1px solid var(--line);
+  border-bottom:3px solid var(--faint);border-radius:8px;color:var(--sub);padding:10px 12px;cursor:pointer;}
+.tab[data-v=maybe]{--c:var(--maybe);} .tab[data-v=keep]{--c:var(--keep);} .tab[data-v=drop]{--c:var(--danger);}
+.tab .tn{display:block;font-family:var(--disp);font-size:24px;line-height:1;color:#fff;}
+.tab .tl{display:block;margin-top:5px;font-size:11.5px;font-weight:700;}
+.tab.active{background:var(--panel3);border-bottom-color:var(--c);}
+.tab:active{transform:scale(.98);}
+.acts{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.act{--c:var(--keep);font-family:var(--body);font-weight:700;font-size:12.5px;background:transparent;
+  border:1.5px solid var(--line-strong);border-radius:8px;color:var(--sub);padding:11px 6px;min-height:44px;cursor:pointer;}
+.act[data-s=drop]{--c:var(--danger);} .act[data-s=maybe]{--c:var(--maybe);}
+.act:hover{border-color:var(--c);color:#fff;}
+.act.on{background:var(--c);border-color:var(--c);color:#0a0b0d;}
+.act:active{transform:scale(.97);}
+.take.st-keep{border-left:3px solid var(--keep);}
+.take.st-maybe{border-left:3px solid var(--maybe);}
+.take.st-drop{border-left:3px solid var(--danger);opacity:.7;}
+.toast button{margin-left:14px;background:none;border:none;color:var(--om);font:700 12.5px var(--body);cursor:pointer;}
+.toast.show{pointer-events:auto;}
+
 /* ---------------- login ---------------- */
 .login-gate{position:fixed;inset:0;background:var(--bg);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;}
 .login-card{width:100%;max-width:360px;background:var(--panel2);border:1px solid var(--line-strong);border-top:3px solid var(--om);padding:28px 26px;}
@@ -121,6 +145,8 @@ details.rest .take .txt{color:var(--sub);}
   <p class="meta" id="meta">Chargement des prédictions libres…</p>
 
   <div class="stats" id="stats" style="display:none"></div>
+
+  <div class="tabs" id="tabs" style="display:none"></div>
 
   <div class="controls" id="controls" style="display:none">
     <button class="chip active" data-f="all">Toutes</button>
@@ -324,17 +350,99 @@ function extractStructured(docs){
   return rows;
 }
 
-let STATE = {docs:[], takes:[], structured:[], lex:new Map(), filter:'all', fuzzy:true, shown:[]};
+let STATE = {docs:[], takes:[], structured:[], lex:new Map(), filter:'all', fuzzy:true, shown:[],
+  view:'todo', votes:{}, cloud:'pending'};
+
+/* ---------------- tri : je garde / je sais pas / je garde pas ---------------- */
+const TRIAGE_KEY = 'om-takes-triage-v1';
+let TRIAGE_DOC = db.collection('admin-triage').doc('om-takes');
+const STATUS_LABEL = {drop:'Je garde pas', maybe:'Je sais pas', keep:'Je garde'};
+const VIEWS = [['todo','À trier'], ['maybe','Je sais pas'], ['keep','Je garde (vidéo)'], ['drop','Jetées']];
+const EMPTY_MSG = {todo:'Tout est trié.', maybe:'Aucune prédi en attente de revue.', keep:'Rien de retenu pour la vidéo pour le moment.', drop:'Aucune prédi jetée.'};
+
+function takeId(t){
+  const s = norm(t.pseudo) + '|' + norm(t.text);
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return 't' + h.toString(36) + s.length.toString(36);
+}
+function voteOf(t){ return STATE.votes[t.id] || 'todo'; }
+function loadLocalVotes(){ try{ return JSON.parse(localStorage.getItem(TRIAGE_KEY) || '{}'); }catch(e){ return {}; } }
+function saveLocalVotes(){ try{ localStorage.setItem(TRIAGE_KEY, JSON.stringify(STATE.votes)); }catch(e){} }
+
+let toastTimer;
+function flash(msg, undo){
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  if (undo){
+    const b = document.createElement('button');
+    b.textContent = 'Annuler';
+    b.addEventListener('click', () => { undo(); toast.classList.remove('show'); });
+    toast.appendChild(b);
+  }
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), undo ? 4500 : 2200);
+}
+
+function setVote(id, s){
+  if (s === 'todo') delete STATE.votes[id]; else STATE.votes[id] = s;
+  saveLocalVotes();
+  render();
+  const val = s === 'todo' ? firebase.firestore.FieldValue.delete() : s;
+  Promise.resolve(TRIAGE_DOC.set({votes:{[id]:val}}, {merge:true})).catch(() => {
+    STATE.cloud = 'local'; updateMeta();
+    flash('Sauvegarde en ligne refusée : le tri reste sur cet appareil seulement.');
+  });
+}
+
+function startTriageSync(){
+  let first = true;
+  TRIAGE_DOC.onSnapshot(snap => {
+    const cloud = (snap.data() || {}).votes || {};
+    if (first){
+      first = false;
+      const local = loadLocalVotes();
+      const missing = Object.keys(local).filter(k => !(k in cloud));
+      STATE.votes = {...local, ...cloud};
+      if (missing.length){
+        const up = {}; missing.forEach(k => up[k] = local[k]);
+        Promise.resolve(TRIAGE_DOC.set({votes:up}, {merge:true})).catch(() => {});
+      }
+    } else {
+      STATE.votes = cloud;
+    }
+    STATE.cloud = 'ok';
+    saveLocalVotes(); updateMeta(); render();
+  }, () => {
+    STATE.votes = loadLocalVotes();
+    STATE.cloud = 'local';
+    updateMeta(); render();
+  });
+}
+
+function updateMeta(){
+  const n = STATE.docs.length;
+  const base = `${n} participant${n > 1 ? 's' : ''}. Détection : mots du club, joueurs et entraîneur de l'effectif OM (accents ignorés).`;
+  const tri = STATE.cloud === 'ok' ? ' Tri synchronisé entre tes appareils.'
+    : STATE.cloud === 'local' ? ' Tri gardé sur cet appareil seulement (règles Firestore à compléter).' : '';
+  document.getElementById('meta').textContent = base + tri;
+}
 
 function analyze(){
-  const analysed = STATE.takes.map(t => ({...t, mentions:findMentions(t.text, STATE.lex, STATE.fuzzy)}));
+  const analysed = STATE.takes.map(t => ({...t, id:takeId(t), mentions:findMentions(t.text, STATE.lex, STATE.fuzzy)}));
   return {
     matched: analysed.filter(t => t.mentions.length),
     rest: analysed.filter(t => !t.mentions.length),
   };
 }
 
-function takeHtml(t){
+function takeHtml(t, withActs){
+  const st = voteOf(t);
+  const acts = withActs
+    ? `<div class="acts">${['drop','maybe','keep'].map(s =>
+        `<button class="act${st === s ? ' on' : ''}" data-s="${s}" data-id="${t.id}">${STATUS_LABEL[s]}</button>`).join('')}</div>`
+    : '';
   const labels = [];
   t.mentions.forEach(x => {
     const key = x.kind + '|' + x.label + '|' + x.fuzzy;
@@ -347,17 +455,24 @@ function takeHtml(t){
     return `<span class="${cls}">${escapeHtml(lab + suffix)}</span>`;
   }).join('');
   const when = t.when ? t.when.toLocaleDateString('fr-FR') : '';
-  return `<div class="take">
+  return `<div class="take${withActs && st !== 'todo' ? ' st-' + st : ''}">
       <div class="txt">${highlight(t.text, t.mentions)}</div>
       <div class="foot"><span class="who">${escapeHtml(t.pseudo)}</span>${when ? '<span>' + when + '</span>' : ''}${tags}</div>
+      ${acts}
     </div>`;
 }
 
 function render(){
   const {matched, rest} = analyze();
   const f = STATE.filter;
-  const shown = f === 'all' ? matched : matched.filter(t => t.mentions.some(x => x.kind === f));
+  const topic = f === 'all' ? matched : matched.filter(t => t.mentions.some(x => x.kind === f));
+  const counts = {todo:0, maybe:0, keep:0, drop:0};
+  topic.forEach(t => counts[voteOf(t)]++);
+  const shown = topic.filter(t => voteOf(t) === STATE.view);
   STATE.shown = shown;
+
+  document.getElementById('tabs').innerHTML = VIEWS.map(([v, l]) =>
+    `<button class="tab${STATE.view === v ? ' active' : ''}" data-v="${v}"><span class="tn">${counts[v]}</span><span class="tl">${l}</span></button>`).join('');
 
   const people = new Set(matched.map(t => t.pseudo));
   document.getElementById('stats').innerHTML = [
@@ -367,10 +482,11 @@ function render(){
     [STATE.structured.length, 'pronos structurés sur l\'OM'],
   ].map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
 
-  let html = `<div class="section-title">Prédis libres<span class="cn">${shown.length} affichée${shown.length > 1 ? 's' : ''}</span></div>`;
+  const viewLabel = VIEWS.find(x => x[0] === STATE.view)[1];
+  let html = `<div class="section-title">${viewLabel}<span class="cn">${shown.length} affichée${shown.length > 1 ? 's' : ''}</span></div>`;
   html += shown.length
-    ? `<div class="takes">${shown.map(takeHtml).join('')}</div>`
-    : '<p class="empty">Aucune take ne correspond pour le moment.</p>';
+    ? `<div class="takes">${shown.map(t => takeHtml(t, true)).join('')}</div>`
+    : `<p class="empty">${EMPTY_MSG[STATE.view]}</p>`;
 
   html += `<div class="section-title">Pronos structurés sur l'OM<span class="cn">${STATE.structured.length}</span></div>`;
   html += STATE.structured.length
@@ -380,7 +496,7 @@ function render(){
 
   html += `<details class="rest"><summary>Takes non rattachées à l'OM (${rest.length})</summary>
       <p class="meta">Pour vérifier que rien n'a échappé à la reconnaissance (orthographe très éloignée, surnom, sous-entendu).</p>
-      <div class="takes">${rest.map(takeHtml).join('')}</div></details>`;
+      <div class="takes">${rest.map(t => takeHtml(t, false)).join('')}</div></details>`;
 
   document.getElementById('out').innerHTML = html;
 }
@@ -408,12 +524,30 @@ function init(docs, club){
   STATE.takes = extractTakes(docs);
   STATE.structured = extractStructured(docs);
   STATE.lex = buildLexicon(club);
-  document.getElementById('meta').textContent =
-    `${docs.length} participant${docs.length > 1 ? 's' : ''}. Détection : mots du club, joueurs et entraîneur de l'effectif OM (accents ignorés).`;
+  STATE.votes = loadLocalVotes();
+  updateMeta();
   document.getElementById('stats').style.display = '';
+  document.getElementById('tabs').style.display = '';
   document.getElementById('controls').style.display = '';
   render();
+  startTriageSync();
 }
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (!b) return;
+  STATE.view = b.dataset.v;
+  render();
+});
+document.getElementById('out').addEventListener('click', e => {
+  const b = e.target.closest('.act');
+  if (!b) return;
+  const id = b.dataset.id, s = b.dataset.s;
+  const cur = STATE.votes[id] || 'todo';
+  const next = cur === s ? 'todo' : s;
+  setVote(id, next);
+  flash(next === 'todo' ? 'Remise dans « À trier ».' : STATUS_LABEL[next] + '.', () => setVote(id, cur));
+});
 
 document.querySelectorAll('.chip[data-f]').forEach(btn => btn.addEventListener('click', () => {
   document.querySelectorAll('.chip[data-f]').forEach(b => b.classList.remove('active'));
@@ -424,11 +558,8 @@ document.querySelectorAll('.chip[data-f]').forEach(btn => btn.addEventListener('
 document.getElementById('fuzzy').addEventListener('change', e => { STATE.fuzzy = e.target.checked; render(); });
 document.getElementById('copy').addEventListener('click', async () => {
   const text = STATE.shown.map(t => `${t.pseudo} : ${t.text}`).join('\n');
-  const toast = document.getElementById('toast');
-  try{ await navigator.clipboard.writeText(text); toast.textContent = STATE.shown.length + ' takes copiées.'; }
-  catch(e){ toast.textContent = 'Copie impossible depuis ce navigateur.'; }
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2200);
+  try{ await navigator.clipboard.writeText(text); flash(STATE.shown.length + ' prédis copiées.'); }
+  catch(e){ flash('Copie impossible depuis ce navigateur.'); }
 });
 </script>
 </body>
