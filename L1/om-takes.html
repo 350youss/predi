@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prédis libres OM | Predis Indiv</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=tanker@400&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<style>
+:root{
+  --bg:#0a0b0d; --panel:#131417; --panel2:#191a1e; --panel3:#1f2025;
+  --ink:#f2f2f0; --sub:#98999e; --muted:#5c5d63; --faint:#38393e;
+  --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.2);
+  --champion:#e2a53f; --danger:#e2496a;
+  --om:#2fa8e0; --om-dim:rgba(47,168,224,.14);
+  --body:'Space Grotesk',sans-serif;
+  --disp:'Tanker',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;}
+.wrap{max-width:900px;margin:0 auto;padding:32px 24px 90px;}
+@media (max-width:640px){.wrap{padding:24px 16px 70px;}}
+
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line);}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--disp);font-size:20px;letter-spacing:.01em;text-transform:uppercase;color:#fff;}
+.brand img{width:30px;height:30px;object-fit:contain;}
+.nav a,.nav button{font-family:var(--body);font-weight:700;font-size:12px;color:var(--sub);text-decoration:none;background:transparent;
+  border:1px solid var(--line-strong);border-radius:999px;padding:7px 14px;cursor:pointer;}
+.nav a:hover,.nav button:hover{color:#fff;}
+.nav{display:flex;gap:8px;}
+
+h1{margin-top:28px;font-family:var(--disp);font-size:clamp(28px,4.5vw,42px);text-transform:uppercase;color:#fff;line-height:1;}
+h1 em{font-style:normal;color:var(--om);}
+.meta{margin-top:10px;font-size:13.5px;color:var(--sub);line-height:1.5;}
+
+.stats{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr);}}
+.stat{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--om);padding:12px 14px;}
+.stat .n{font-family:var(--disp);font-size:28px;color:#fff;line-height:1;}
+.stat .l{margin-top:6px;font-size:11.5px;color:var(--sub);line-height:1.3;}
+
+.controls{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.chip{font-family:var(--body);font-weight:700;font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--sub);padding:7px 13px;cursor:pointer;}
+.chip.active{background:var(--om);border-color:var(--om);color:#04202f;}
+.spacer{flex:1;}
+.toggle{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--sub);cursor:pointer;user-select:none;}
+.toggle input{accent-color:var(--om);}
+
+.section-title{margin-top:34px;font-family:var(--disp);font-size:19px;text-transform:uppercase;color:#fff;
+  border-left:4px solid var(--om);padding-left:12px;display:flex;align-items:baseline;gap:10px;}
+.section-title .cn{font-family:var(--body);font-size:12px;color:var(--muted);text-transform:none;}
+
+.takes{margin-top:14px;display:flex;flex-direction:column;gap:8px;}
+.take{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 16px;}
+.take .txt{font-size:15px;line-height:1.5;color:#fff;}
+.take .txt mark{background:var(--om-dim);color:#8fd3f4;border-bottom:2px solid var(--om);border-radius:2px;padding:0 2px;}
+.take .txt mark.fuzzy{border-bottom-style:dashed;}
+.take .foot{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);}
+.take .who{color:var(--sub);font-weight:600;}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:3px 9px;
+  background:var(--om-dim);color:#8fd3f4;}
+.tag.fuzzy{background:transparent;border:1px dashed var(--om);}
+.tag.young{background:var(--panel3);color:var(--sub);}
+
+.picks-list{margin-top:14px;display:flex;flex-direction:column;gap:6px;}
+.pick-row{display:flex;gap:10px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:9px 14px;font-size:13px;}
+.pick-row .cat{width:150px;flex-shrink:0;color:var(--sub);font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;font-weight:700;}
+.pick-row .val{color:#fff;font-weight:600;}
+.pick-row .by{margin-left:auto;color:var(--muted);font-size:11.5px;}
+
+details.rest{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;}
+details.rest summary{cursor:pointer;font-family:var(--disp);font-size:17px;text-transform:uppercase;color:var(--sub);}
+details.rest .take .txt{color:var(--sub);}
+
+.empty{margin-top:14px;font-size:13px;color:var(--muted);}
+
+/* ---------------- login ---------------- */
+.login-gate{position:fixed;inset:0;background:var(--bg);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;}
+.login-card{width:100%;max-width:360px;background:var(--panel2);border:1px solid var(--line-strong);border-top:3px solid var(--om);padding:28px 26px;}
+.login-title{font-family:var(--disp);font-size:22px;color:#fff;text-transform:uppercase;line-height:1.05;}
+.login-input{margin-top:14px;width:100%;background:var(--panel);border:1.5px solid var(--line-strong);border-radius:8px;
+  padding:11px 14px;font-family:var(--body);font-size:14px;color:#fff;}
+.login-input::placeholder{color:var(--muted);}
+.login-input:focus{outline:none;border-color:var(--om);}
+.login-go{margin-top:12px;width:100%;font-family:var(--body);font-weight:700;font-size:13px;text-transform:uppercase;
+  letter-spacing:.03em;background:var(--om);color:#04202f;border:none;border-radius:8px;padding:12px;cursor:pointer;}
+.login-err{margin-top:10px;font-size:12px;color:var(--danger);display:none;}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--panel3);
+  color:var(--ink);border:1px solid var(--line-strong);padding:12px 20px;font-size:12.5px;opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;z-index:90;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="login-gate" id="login-gate">
+  <div class="login-card">
+    <div class="login-title">Accès privé</div>
+    <input type="email" class="login-input" id="login-email" placeholder="Email" autocomplete="username">
+    <input type="password" class="login-input" id="login-pass" placeholder="Mot de passe" autocomplete="current-password">
+    <div class="login-err" id="login-err"></div>
+    <button class="login-go" id="login-go">Se connecter</button>
+  </div>
+</div>
+
+<div class="wrap" id="app-wrap" style="display:none">
+  <div class="masthead">
+    <div class="brand"><img src="logos/OM.png" alt="">Predictions Ligue 1</div>
+    <div class="nav"><a href="tendances.html">Tendances</a><button id="logout">Déconnexion</button></div>
+  </div>
+
+  <h1>Prédis libres <em>OM</em></h1>
+  <p class="meta" id="meta">Chargement des prédictions libres…</p>
+
+  <div class="stats" id="stats" style="display:none"></div>
+
+  <div class="controls" id="controls" style="display:none">
+    <button class="chip active" data-f="all">Toutes</button>
+    <button class="chip" data-f="club">Le club</button>
+    <button class="chip" data-f="player">Joueurs</button>
+    <button class="chip" data-f="coach">Entraîneur</button>
+    <span class="spacer"></span>
+    <label class="toggle"><input type="checkbox" id="fuzzy" checked>Inclure les cas incertains</label>
+    <button class="chip" id="copy">Copier</button>
+  </div>
+
+  <div id="out"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyB8F5baV8T6qq4gWiz0cbAkhAYli4lyips",
+  authDomain: "predi-l1.firebaseapp.com",
+  projectId: "predi-l1",
+  storageBucket: "predi-l1.firebasestorage.app",
+  messagingSenderId: "15010416982",
+  appId: "1:15010416982:web:1e2b1834ffac4f2607aef7",
+  measurementId: "G-FV2JC1TZ9Y"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const auth = firebase.auth();
+const SUBMIT_COLLECTION = 'predis-indiv-2026-27';
+
+const CATEGORY_LABELS = {
+  buteur:'Meilleur buteur', passeur:'Meilleur passeur', mvp:'MVP de la saison', revelation:'Révélation',
+  deception:'Déception', top:'Top de la saison', flop:'Flop de la saison'
+};
+
+/* ---------------- accès privé ---------------- */
+const loginGate = document.getElementById('login-gate');
+const appWrap = document.getElementById('app-wrap');
+const loginErr = document.getElementById('login-err');
+document.getElementById('login-go').addEventListener('click', async () => {
+  loginErr.style.display = 'none';
+  try{
+    await auth.signInWithEmailAndPassword(document.getElementById('login-email').value.trim(),
+      document.getElementById('login-pass').value);
+  }catch(e){
+    loginErr.textContent = 'Connexion impossible : ' + e.message;
+    loginErr.style.display = 'block';
+  }
+});
+document.getElementById('login-pass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('login-go').click();
+});
+document.getElementById('logout').addEventListener('click', () => auth.signOut());
+let started = false;
+auth.onAuthStateChanged(user => {
+  if (user){
+    loginGate.style.display = 'none';
+    appWrap.style.display = '';
+    if (!started){ started = true; main(); }
+  } else {
+    loginGate.style.display = 'flex';
+    appWrap.style.display = 'none';
+  }
+});
+
+/* ---------------- reconnaissance OM ---------------- */
+function norm(s){
+  return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/ø/g,'o').replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/ß/g,'ss').replace(/ł/g,'l').replace(/đ/g,'d');
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function lev(a, b){
+  const m = a.length, n = b.length;
+  if (Math.abs(m - n) > 2) return 3;
+  let prev = Array.from({length:n + 1}, (_, j) => j);
+  for (let i = 1; i <= m; i++){
+    const cur = [i];
+    for (let j = 1; j <= n; j++){
+      cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[n];
+}
+
+/* Mots designant le club ou son univers (comparaison sur le mot entier, sans accents). */
+const CLUB_WORDS = [
+  [/^om$/, 'OM'],
+  [/^mars[ae]i+l+e?s?$/, 'Marseille'],
+  [/^marseillais(e|es)?$/, 'Marseillais'],
+  [/^phoceen(s|ne|nes)?$/, 'Phocéen'],
+  [/^velodrome$/, 'Vélodrome'],
+  [/^commanderie$/, 'La Commanderie'],
+  [/^olympiens?$/, 'Olympien'],
+];
+/* Surnoms courants, resolus vers le nom de famille du joueur s'il est dans l'effectif. */
+const ALIASES = { kondo:'kondogbia', peh:'hojbjerg' };
+
+function buildLexicon(club){
+  // key (mot normalise) -> [{label, squad, kind}]
+  const lex = new Map();
+  const add = (key, entry) => {
+    if (!lex.has(key)) lex.set(key, []);
+    const arr = lex.get(key);
+    if (!arr.some(e => e.label === entry.label)) arr.push(entry);
+  };
+  (club.players || []).forEach(p => {
+    const parts = norm(p.name).split(/\s+/).filter(Boolean);
+    const last = parts[parts.length - 1] || '';
+    const pieces = last.split('-').filter(x => x.length >= 4);
+    const young = p.squad && p.squad !== 'PRO';
+    pieces.forEach(k => add(k, {label:p.name, kind:'player', young, squad:p.squad}));
+  });
+  if (club.coach){
+    const parts = norm(club.coach).split(/\s+/).filter(Boolean);
+    const last = parts[parts.length - 1];
+    if (last && last.length >= 4) add(last, {label:club.coach + ' (entraîneur)', kind:'coach', young:false});
+  }
+  Object.keys(ALIASES).forEach(al => {
+    if (lex.has(ALIASES[al])) lex.set(al, lex.get(ALIASES[al]));
+  });
+  return lex;
+}
+
+/* Retourne la liste des reperages dans un texte : {start,end,kind,label,fuzzy,young}. */
+function findMentions(text, lex, allowFuzzy){
+  const out = [];
+  const re = /[\p{L}\p{N}]+/gu;
+  let m;
+  while ((m = re.exec(text))){
+    const raw = m[0], w = norm(raw), start = m.index, end = start + raw.length;
+    let hit = false;
+    for (const [rx, label] of CLUB_WORDS){
+      if (rx.test(w)){ out.push({start, end, kind:'club', label, fuzzy:false, young:false}); hit = true; break; }
+    }
+    if (hit) continue;
+    if (lex.has(w)){
+      // nom court ecrit en minuscules : peut etre un mot courant (ex. "lange"), donc incertain
+      const uncertain = raw === raw.toLowerCase() && w.length <= 5 && !ALIASES[w];
+      if (uncertain && !allowFuzzy) continue;
+      lex.get(w).forEach(e => out.push({start, end, kind:e.kind, label:e.label, fuzzy:uncertain, young:e.young}));
+      continue;
+    }
+    if (allowFuzzy && w.length >= 5){
+      const maxD = w.length >= 9 ? 2 : 1;
+      let best = null;
+      for (const [key, entries] of lex){
+        if (entries.every(e => e.young)) continue;        // jamais de tolerance sur les jeunes
+        if (key.length < 6 || key[0] !== w[0]) continue;
+        const d = lev(w, key);
+        if (d > 0 && d <= maxD && (!best || d < best.d)) best = {d, entries};
+      }
+      if (best) best.entries.filter(e => !e.young).forEach(e =>
+        out.push({start, end, kind:e.kind, label:e.label, fuzzy:true, young:false}));
+    }
+  }
+  return out;
+}
+
+function highlight(text, mentions){
+  const spans = [];
+  mentions.forEach(x => {
+    const s = spans.find(y => y.start === x.start);
+    if (s){ s.fuzzy = s.fuzzy && x.fuzzy; } else spans.push({start:x.start, end:x.end, fuzzy:x.fuzzy});
+  });
+  spans.sort((a, b) => a.start - b.start);
+  let html = '', pos = 0;
+  spans.forEach(s => {
+    html += escapeHtml(text.slice(pos, s.start));
+    html += `<mark class="${s.fuzzy ? 'fuzzy' : ''}">${escapeHtml(text.slice(s.start, s.end))}</mark>`;
+    pos = s.end;
+  });
+  return html + escapeHtml(text.slice(pos));
+}
+
+/* ---------------- donnees ---------------- */
+function extractTakes(docs){
+  const takes = [];
+  docs.forEach(d => {
+    let arr = d.picks && d.picks.libre;
+    if (arr && !Array.isArray(arr)) arr = arr.name ? [arr.name] : [];
+    (arr || []).forEach(t => {
+      if (typeof t === 'string' && t.trim()) takes.push({text:t, pseudo:d.pseudo || '?', when:d.updatedAt && d.updatedAt.toDate ? d.updatedAt.toDate() : null});
+    });
+  });
+  return takes;
+}
+function extractStructured(docs){
+  const rows = [];
+  docs.forEach(d => {
+    Object.keys(CATEGORY_LABELS).forEach(cat => {
+      const p = d.picks && d.picks[cat];
+      if (p && p.clubId === 'om'){
+        const kind = p.kind === 'club' ? 'Équipe' : p.kind === 'coach' ? 'Entraîneur' : 'Joueur';
+        rows.push({cat:CATEGORY_LABELS[cat], val:p.name + ' (' + kind + ')', pseudo:d.pseudo || '?'});
+      }
+    });
+  });
+  return rows;
+}
+
+let STATE = {docs:[], takes:[], structured:[], lex:new Map(), filter:'all', fuzzy:true, shown:[]};
+
+function analyze(){
+  const analysed = STATE.takes.map(t => ({...t, mentions:findMentions(t.text, STATE.lex, STATE.fuzzy)}));
+  return {
+    matched: analysed.filter(t => t.mentions.length),
+    rest: analysed.filter(t => !t.mentions.length),
+  };
+}
+
+function takeHtml(t){
+  const labels = [];
+  t.mentions.forEach(x => {
+    const key = x.kind + '|' + x.label + '|' + x.fuzzy;
+    if (!labels.some(l => l.key === key)) labels.push({key, ...x});
+  });
+  const tags = labels.map(l => {
+    const cls = 'tag' + (l.fuzzy ? ' fuzzy' : '') + (l.young ? ' young' : '');
+    const lab = l.kind === 'club' ? l.label : l.label;
+    const suffix = (l.fuzzy ? ' ?' : '') + (l.young ? ' (jeune)' : '');
+    return `<span class="${cls}">${escapeHtml(lab + suffix)}</span>`;
+  }).join('');
+  const when = t.when ? t.when.toLocaleDateString('fr-FR') : '';
+  return `<div class="take">
+      <div class="txt">${highlight(t.text, t.mentions)}</div>
+      <div class="foot"><span class="who">${escapeHtml(t.pseudo)}</span>${when ? '<span>' + when + '</span>' : ''}${tags}</div>
+    </div>`;
+}
+
+function render(){
+  const {matched, rest} = analyze();
+  const f = STATE.filter;
+  const shown = f === 'all' ? matched : matched.filter(t => t.mentions.some(x => x.kind === f));
+  STATE.shown = shown;
+
+  const people = new Set(matched.map(t => t.pseudo));
+  document.getElementById('stats').innerHTML = [
+    [matched.length, 'prédis libres qui parlent de l\'OM'],
+    [STATE.takes.length, 'prédictions libres au total'],
+    [people.size, 'participants concernés'],
+    [STATE.structured.length, 'pronos structurés sur l\'OM'],
+  ].map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+
+  let html = `<div class="section-title">Prédis libres<span class="cn">${shown.length} affichée${shown.length > 1 ? 's' : ''}</span></div>`;
+  html += shown.length
+    ? `<div class="takes">${shown.map(takeHtml).join('')}</div>`
+    : '<p class="empty">Aucune take ne correspond pour le moment.</p>';
+
+  html += `<div class="section-title">Pronos structurés sur l'OM<span class="cn">${STATE.structured.length}</span></div>`;
+  html += STATE.structured.length
+    ? `<div class="picks-list">${STATE.structured.map(r =>
+        `<div class="pick-row"><span class="cat">${escapeHtml(r.cat)}</span><span class="val">${escapeHtml(r.val)}</span><span class="by">${escapeHtml(r.pseudo)}</span></div>`).join('')}</div>`
+    : '<p class="empty">Aucun choix OM dans les catégories pour le moment.</p>';
+
+  html += `<details class="rest"><summary>Takes non rattachées à l'OM (${rest.length})</summary>
+      <p class="meta">Pour vérifier que rien n'a échappé à la reconnaissance (orthographe très éloignée, surnom, sous-entendu).</p>
+      <div class="takes">${rest.map(takeHtml).join('')}</div></details>`;
+
+  document.getElementById('out').innerHTML = html;
+}
+
+async function main(){
+  const meta = document.getElementById('meta');
+  let docs, playersDb;
+  try{
+    const [snap, res] = await Promise.all([
+      db.collection(SUBMIT_COLLECTION).get(),
+      fetch('data/players.json', {cache:'no-store'}).then(r => r.json()),
+    ]);
+    docs = snap.docs.map(d => d.data());
+    playersDb = res;
+  }catch(e){
+    meta.textContent = 'Impossible de charger les données (' + e.message + ').';
+    return;
+  }
+  const club = (playersDb.clubs || []).find(c => c.id === 'om') || {players:[], coach:null};
+  init(docs, club);
+}
+
+function init(docs, club){
+  STATE.docs = docs;
+  STATE.takes = extractTakes(docs);
+  STATE.structured = extractStructured(docs);
+  STATE.lex = buildLexicon(club);
+  document.getElementById('meta').textContent =
+    `${docs.length} participant${docs.length > 1 ? 's' : ''}. Détection : mots du club, joueurs et entraîneur de l'effectif OM (accents ignorés).`;
+  document.getElementById('stats').style.display = '';
+  document.getElementById('controls').style.display = '';
+  render();
+}
+
+document.querySelectorAll('.chip[data-f]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.chip[data-f]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  STATE.filter = btn.dataset.f;
+  render();
+}));
+document.getElementById('fuzzy').addEventListener('change', e => { STATE.fuzzy = e.target.checked; render(); });
+document.getElementById('copy').addEventListener('click', async () => {
+  const text = STATE.shown.map(t => `${t.pseudo} : ${t.text}`).join('\n');
+  const toast = document.getElementById('toast');
+  try{ await navigator.clipboard.writeText(text); toast.textContent = STATE.shown.length + ' takes copiées.'; }
+  catch(e){ toast.textContent = 'Copie impossible depuis ce navigateur.'; }
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+});
+</script>
+</body>
+</html>
